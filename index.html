@@ -549,7 +549,7 @@
         </div>
       </a>
 
-      <a class="panel app reveal d1" href="/clover-plotter/" data-go data-platforms="windows" data-repo="NiceKiller28/clover-plotter"
+      <a class="panel app reveal d1" href="/clover-plotter/" data-go data-platforms="windows" data-repo="NiceKiller28/clover-plotter" data-asset="KRYV-Plotter.exe"
          data-search="kryv plotter clover plotter плоттер 3d принтер ручка перо почерк прописи письмо формулы bambu ender g-code">
         <div class="app-shot"><img src="plotter-shot.png" width="1440" height="900" loading="lazy" alt="Окно KRYV Plotter"></div>
         <div class="app-body">
@@ -563,7 +563,7 @@
             <span class="tag"><svg class="i" aria-hidden="true"><use href="#i-printer"/></svg>Bambu Lab, Creality и др.</span>
           </div>
           <div class="app-foot">
-            <span class="app-meta"><b>Версия <span data-ver>1.2.1</span></b>Бесплатно · <span data-size>80 МБ</span></span>
+            <span class="app-meta"><b>Версия <span data-ver>1.5.0</span></b>Бесплатно · <span data-size>82 МБ</span></span>
             <span class="btn">Открыть<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </div>
         </div>
@@ -614,9 +614,13 @@
           if (!release || release.draft || release.prerelease) return;
           var tag = String(release.tag_name || '').replace(/^v/i, '');
           if (!/^\d+(\.\d+){1,3}(-[0-9A-Za-z.]+)?$/.test(tag)) return;
-          card.querySelectorAll('[data-ver]').forEach(function (el) { el.textContent = tag.replace('-', ' '); });
-          var exe = (release.assets || []).filter(function (a) { return /\.exe$/i.test(a.name); })
+          var expectedAsset = card.dataset.asset;
+          var exe = (release.assets || []).filter(function (a) {
+            return expectedAsset ? a.name === expectedAsset : /\.exe$/i.test(a.name);
+          })
             .sort(function (a, b) { return /setup/i.test(b.name) - /setup/i.test(a.name); })[0];
+          if (expectedAsset && !exe) return;
+          card.querySelectorAll('[data-ver]').forEach(function (el) { el.textContent = tag.replace('-', ' '); });
           if (exe) card.querySelectorAll('[data-size]').forEach(function (el) { el.textContent = Math.round(exe.size / 1048576) + ' МБ'; });
         })
         .catch(function () { });

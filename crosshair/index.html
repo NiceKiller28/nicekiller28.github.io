@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4ede3">
+  <meta name="description" content="KRYVEX Crosshair для Windows. Настрой прицел, выбери готовый пресет и включи оверлей поверх игры.">
+  <meta property="og:title" content="KRYVEX Crosshair">
+  <meta property="og:description" content="Редактор прицелов, 16 926 готовых вариантов и оверлей для Windows.">
+  <meta property="og:image" content="https://nicekiller28.github.io/crosshair/assets/editor.png">
+  <meta property="og:url" content="https://nicekiller28.github.io/crosshair/">
+  <link rel="canonical" href="https://nicekiller28.github.io/crosshair/">
+  <link rel="icon" href="assets/scope.ico">
+  <link rel="stylesheet" href="style.css">
+  <script src="preview.js" defer></script>
+  <title>KRYVEX Crosshair — прицелы для Windows</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="store-link" href="/" aria-label="На главную KRYVEX Store">
+        <img class="brand-mark" src="assets/scope.ico" width="30" height="30" alt="">
+        KRYVEX Store
+      </a>
+      <nav aria-label="Навигация по странице">
+        <a href="#editor">Возможности</a>
+        <a href="#start">Как запустить</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title"><strong>KRYVEX</strong> <span>Crosshair</span></h1>
+        <p>Выбери готовый прицел или настрой свой и включи его поверх игры.</p>
+        <div class="download-row">
+          <a class="download" href="https://github.com/NiceKiller28/nicekiller28.github.io/releases/download/crosshair-v2.3.0/KRYVEX-Crosshair.exe">
+            Скачать для Windows
+          </a>
+          <span class="release">Версия 2.3.0 · x64</span>
+        </div>
+      </div>
+
+      <div class="simulator" id="simulator" data-shape="cross">
+        <div class="sim-stage" role="img" aria-label="Предпросмотр прицела">
+          <span class="sim-axis sim-axis-x" aria-hidden="true"></span>
+          <span class="sim-axis sim-axis-y" aria-hidden="true"></span>
+          <span class="sim-ring" aria-hidden="true"></span>
+          <span class="sim-ring sim-ring-inner" aria-hidden="true"></span>
+          <div class="reticle" aria-hidden="true">
+            <i class="arm arm-top"></i>
+            <i class="arm arm-right"></i>
+            <i class="arm arm-bottom"></i>
+            <i class="arm arm-left"></i>
+            <i class="center-dot"></i>
+            <i class="outline-ring"></i>
+            <i class="chevron chevron-left"></i>
+            <i class="chevron chevron-right"></i>
+          </div>
+        </div>
+        <div class="sim-controls" hidden>
+          <fieldset>
+            <legend>Форма</legend>
+            <div class="shape-options">
+              <label><input type="radio" name="shape" value="cross" checked><span>Крест</span></label>
+              <label><input type="radio" name="shape" value="ring"><span>Кольцо</span></label>
+              <label><input type="radio" name="shape" value="chevron"><span>Угол</span></label>
+            </div>
+          </fieldset>
+          <div class="scale-control">
+            <label for="sim-scale">Размер <output id="scale-value" for="sim-scale">1,0×</output></label>
+            <input type="range" id="sim-scale" min="0.6" max="1.6" step="0.1" value="1" aria-valuetext="1,0×">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <dl class="catalog" aria-label="Библиотека прицелов">
+      <div><dt>Прицелов в библиотеке</dt><dd>16 926</dd></div>
+      <div><dt>Пресетов игроков CS2 с архивом</dt><dd>16 766</dd></div>
+      <div><dt>Анимированных дизайнов</dt><dd>12</dd></div>
+    </dl>
+
+    <section id="editor" class="editor" aria-labelledby="editor-title">
+      <h2 id="editor-title">Библиотека и редактор</h2>
+      <div class="editor-layout">
+        <figure class="editor-shot">
+          <img src="assets/editor.png" width="1332" height="852" loading="lazy" decoding="async"
+               alt="Редактор KRYVEX Crosshair с настройками формы и предпросмотром прицела «Диафрагма»">
+        </figure>
+        <dl class="editor-features">
+          <div>
+            <dt>Найди свой вариант</dt>
+            <dd>Листай формы и анимированные дизайны. Ищи пресеты CS2 по нику игрока или коду прицела.</dd>
+          </div>
+          <div>
+            <dt>Подстрой детали</dt>
+            <dd>Меняй толщину линий, зазор, цвет, прозрачность, ширину и высоту. Добавляй обводку или центральную метку.</dd>
+          </div>
+          <div>
+            <dt>Сохрани настройки</dt>
+            <dd>Собирай свои профили и переноси их через импорт и экспорт.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="start" class="start" aria-labelledby="start-title">
+      <div class="start-intro">
+        <h2 id="start-title">Как запустить</h2>
+        <p>Оверлей работает поверх игры в оконном режиме или в окне без рамок.</p>
+      </div>
+      <ol class="steps">
+        <li><strong>Открой программу</strong><span>Скачай и запусти KRYVEX Crosshair на Windows x64.</span></li>
+        <li><strong>Выбери прицел</strong><span>Открой библиотеку и при необходимости настрой форму в редакторе.</span></li>
+        <li><strong>Включи оверлей</strong><span>Нажми <kbd>F8</kbd>. Редактор можно свернуть в трей и вернуть клавишей <kbd>F9</kbd>.</span></li>
+      </ol>
+      <a class="download" href="https://github.com/NiceKiller28/nicekiller28.github.io/releases/download/crosshair-v2.3.0/KRYVEX-Crosshair.exe">
+        Скачать для Windows
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="store-link" href="/">KRYVEX Store</a>
+      <span>KRYVEX Crosshair 2.3.0</span>
+    </div>
+  </footer>
+</body>
+</html>

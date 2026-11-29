@@ -16,30 +16,51 @@
   <title>KRYVEX Crosshair — прицелы для Windows</title>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="store-link" href="/" aria-label="На главную KRYVEX Store">
-        <img class="brand-mark" src="assets/scope.ico" width="30" height="30" alt="">
-        KRYVEX Store
-      </a>
-      <nav aria-label="Навигация по странице">
-        <a href="#editor">Возможности</a>
-        <a href="#start">Как запустить</a>
-      </nav>
-    </div>
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <img src="assets/scope.ico" width="38" height="38" alt="">
+      <strong>KRYVEX Crosshair</strong>
+    </a>
+    <a class="button download" href="https://github.com/NiceKiller28/nicekiller28.github.io/releases/download/crosshair-v2.3.0/KRYVEX-Crosshair.exe">Скачать</a>
+    <button class="button menu-button" id="menu-button" type="button" aria-label="Открыть меню"
+            aria-controls="sidebar" aria-expanded="false"><span aria-hidden="true"></span></button>
   </header>
+  <div class="backdrop" id="backdrop" hidden></div>
 
-  <main class="wrap">
-    <section class="hero" aria-labelledby="page-title">
+  <aside class="sidebar" id="sidebar" aria-label="Разделы сайта">
+    <div class="sidebar-head">
+      <a class="store-link" href="/" aria-label="Все приложения в KRYVEX Store">KRYVEX Store</a>
+      <button class="button close-menu" id="close-menu" type="button" aria-label="Закрыть меню">×</button>
+    </div>
+    <a class="brand sidebar-brand" href="#top">
+      <img src="assets/scope.ico" width="44" height="44" alt="">
+      <span><strong>KRYVEX Crosshair</strong><small>Прицелы для Windows</small></span>
+    </a>
+    <nav class="section-nav" aria-label="О программе">
+      <a href="#top" aria-current="location"><span class="nav-icon" aria-hidden="true">⌂</span>Главная</a>
+      <a href="#editor"><span class="nav-icon" aria-hidden="true">▣</span>Редактор</a>
+      <a href="#features"><span class="nav-icon" aria-hidden="true">⊞</span>Возможности</a>
+      <a href="#start"><span class="nav-icon" aria-hidden="true">✓</span>Как запустить</a>
+    </nav>
+    <div class="sidebar-download">
+      <a class="button download" href="https://github.com/NiceKiller28/nicekiller28.github.io/releases/download/crosshair-v2.3.0/KRYVEX-Crosshair.exe">Скачать Crosshair</a>
+      <span class="release">Версия 2.3.0 · Windows x64</span>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <section class="hero" id="top" aria-labelledby="page-title">
+      <div class="hero-inner wrap">
       <div class="hero-copy">
         <h1 id="page-title"><strong>KRYVEX</strong> <span>Crosshair</span></h1>
         <p>Выбери готовый прицел или настрой свой и включи его поверх игры.</p>
         <div class="download-row">
-          <a class="download" href="https://github.com/NiceKiller28/nicekiller28.github.io/releases/download/crosshair-v2.3.0/KRYVEX-Crosshair.exe">
+          <a class="button download button-large" href="https://github.com/NiceKiller28/nicekiller28.github.io/releases/download/crosshair-v2.3.0/KRYVEX-Crosshair.exe">
             Скачать для Windows
           </a>
-          <span class="release">Версия 2.3.0 · x64</span>
+          <a class="button button-large" href="#editor">Посмотреть редактор</a>
         </div>
+        <p class="release">Версия 2.3.0 · Windows x64</p>
       </div>
 
       <div class="simulator" id="simulator" data-shape="cross">
@@ -74,59 +95,84 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <dl class="catalog" aria-label="Библиотека прицелов">
-      <div><dt>Прицелов в библиотеке</dt><dd>16 926</dd></div>
-      <div><dt>Пресетов игроков CS2 с архивом</dt><dd>16 766</dd></div>
-      <div><dt>Анимированных дизайнов</dt><dd>12</dd></div>
-    </dl>
-
-    <section id="editor" class="editor" aria-labelledby="editor-title">
-      <h2 id="editor-title">Библиотека и редактор</h2>
-      <div class="editor-layout">
-        <figure class="editor-shot">
-          <img src="assets/editor.png" width="1332" height="852" loading="lazy" decoding="async"
-               alt="Редактор KRYVEX Crosshair с настройками формы и предпросмотром прицела «Диафрагма»">
-        </figure>
-        <dl class="editor-features">
-          <div>
-            <dt>Найди свой вариант</dt>
-            <dd>Листай формы и анимированные дизайны. Ищи пресеты CS2 по нику игрока или коду прицела.</dd>
-          </div>
-          <div>
-            <dt>Подстрой детали</dt>
-            <dd>Меняй толщину линий, зазор, цвет, прозрачность, ширину и высоту. Добавляй обводку или центральную метку.</dd>
-          </div>
-          <div>
-            <dt>Сохрани настройки</dt>
-            <dd>Собирай свои профили и переноси их через импорт и экспорт.</dd>
-          </div>
-        </dl>
       </div>
     </section>
 
-    <section id="start" class="start" aria-labelledby="start-title">
-      <div class="start-intro">
+    <section id="editor" class="section wrap" aria-labelledby="editor-title">
+      <header class="section-head">
+        <h2 id="editor-title">Библиотека и редактор</h2>
+        <p>Готовые прицелы и настройки формы в одном окне с живым предпросмотром.</p>
+      </header>
+      <figure class="editor-shot">
+        <img src="assets/editor.png" width="1332" height="852" loading="lazy" decoding="async"
+             alt="Редактор KRYVEX Crosshair с настройками формы и предпросмотром прицела «Диафрагма»">
+      </figure>
+      <dl class="metrics" aria-label="Библиотека прицелов">
+        <div class="panel metric"><dt>Прицелов в библиотеке</dt><dd>16 926</dd></div>
+        <div class="panel metric"><dt>Пресетов игроков CS2 с архивом</dt><dd>16 766</dd></div>
+        <div class="panel metric"><dt>Анимированных дизайнов</dt><dd>12</dd></div>
+      </dl>
+    </section>
+
+    <section id="features" class="section wrap" aria-labelledby="features-title">
+      <header class="section-head">
+        <h2 id="features-title">Возможности</h2>
+      </header>
+      <div class="features">
+        <article class="panel feature">
+          <span class="tile" aria-hidden="true">⊞</span>
+          <h3>Пресеты CS2</h3>
+          <p>Ищи прицелы по нику игрока или коду. В каталоге есть текущие и архивные варианты.</p>
+        </article>
+        <article class="panel feature">
+          <span class="tile" aria-hidden="true">＋</span>
+          <h3>Настройка формы</h3>
+          <p>Меняй толщину линий, зазор, цвет, прозрачность, ширину и высоту. Добавляй обводку или метку в центре.</p>
+        </article>
+        <article class="panel feature">
+          <span class="tile" aria-hidden="true">∿</span>
+          <h3>Анимация</h3>
+          <p>Выбирай анимированный дизайн и меняй скорость движения прицела.</p>
+        </article>
+        <article class="panel feature">
+          <span class="tile" aria-hidden="true">▤</span>
+          <h3>Свой профиль</h3>
+          <p>Сохраняй настройки для разных игр и переноси профили через импорт и экспорт.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="start" class="section wrap" aria-labelledby="start-title">
+      <header class="section-head">
         <h2 id="start-title">Как запустить</h2>
         <p>Оверлей работает поверх игры в оконном режиме или в окне без рамок.</p>
-      </div>
-      <ol class="steps">
-        <li><strong>Открой программу</strong><span>Скачай и запусти KRYVEX Crosshair на Windows x64.</span></li>
-        <li><strong>Выбери прицел</strong><span>Открой библиотеку и при необходимости настрой форму в редакторе.</span></li>
-        <li><strong>Включи оверлей</strong><span>Нажми <kbd>F8</kbd>. Редактор можно свернуть в трей и вернуть клавишей <kbd>F9</kbd>.</span></li>
+      </header>
+      <ol class="steps" role="list">
+        <li class="panel step"><h3>Открой программу</h3><p>Скачай и запусти KRYVEX Crosshair на Windows x64.</p></li>
+        <li class="panel step"><h3>Выбери прицел</h3><p>Открой библиотеку и при необходимости настрой форму в редакторе.</p></li>
+        <li class="panel step"><h3>Включи оверлей</h3><p>Нажми <kbd>F8</kbd>. Редактор можно свернуть в трей и вернуть клавишей <kbd>F9</kbd>.</p></li>
       </ol>
-      <a class="download" href="https://github.com/NiceKiller28/nicekiller28.github.io/releases/download/crosshair-v2.3.0/KRYVEX-Crosshair.exe">
-        Скачать для Windows
-      </a>
+      <div class="panel get">
+        <img src="assets/scope.ico" width="52" height="52" alt="">
+        <div class="get-text">
+          <strong>KRYVEX Crosshair 2.3.0</strong>
+          <span>Приложение для Windows x64</span>
+        </div>
+        <a class="button download button-large" href="https://github.com/NiceKiller28/nicekiller28.github.io/releases/download/crosshair-v2.3.0/KRYVEX-Crosshair.exe">
+          Скачать для Windows
+        </a>
+      </div>
     </section>
-  </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <a class="store-link" href="/">KRYVEX Store</a>
-      <span>KRYVEX Crosshair 2.3.0</span>
-    </div>
-  </footer>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="#top">
+          <img src="assets/scope.ico" width="30" height="30" alt="">
+          <strong>KRYVEX Crosshair</strong>
+        </a>
+        <a href="/">Все приложения в KRYVEX Store</a>
+      </div>
+    </footer>
+  </main>
 </body>
 </html>
